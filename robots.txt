@@ -1,0 +1,11 @@
+# robots.txt – Ahmed Wael Web Developer
+# https://aw-developer.infinityfreeapp.com
+
+User-agent: *
+Allow: /
+Disallow: /dashboard.html
+Disallow: /dashboard.css
+Disallow: /dashboard.js
+
+# Sitemap location
+Sitemap: https://aw-developer.infinityfreeapp.com/sitemap.xml

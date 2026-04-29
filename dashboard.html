@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – Ahmed Wael</title>
+  <!-- Dashboard should not be indexed by search engines -->
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://aw-developer.infinityfreeapp.com/dashboard.html" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="icon" type="image/webp" href="img/logo.webp">
+  <meta name="theme-color" content="#0f0f0f" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body class="dark">
+
+  <!-- Login Screen -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-box">
+      <img src="img/logo.webp" alt="Logo" class="login-logo"/>
+      <h2>Dashboard Login</h2>
+      <p>Enter your password to access the dashboard</p>
+      <div class="input-group">
+        <input type="password" id="passwordInput" placeholder="Password" />
+        <button onclick="checkLogin()"><i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <p class="login-error" id="loginError">Incorrect password. Try again.</p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard-wrap" id="dashboardWrap" style="display:none">
+
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="img/logo.webp" alt="Logo"/>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="active"><i class="fa-solid fa-folder-open"></i> Projects</a>
+        <a href="index.html" target="_blank"><i class="fa-solid fa-globe"></i> View Site</a>
+        <a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <h1>Projects Manager</h1>
+          <p>Add, edit, or remove projects shown on your site</p>
+        </div>
+        <button class="btn-add" onclick="openModal()">
+          <i class="fa-solid fa-plus"></i> Add Project
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="dash-stats">
+        <div class="stat-card">
+          <span id="totalCount">0</span>
+          <label>Total Projects</label>
+        </div>
+      </div>
+
+      <!-- Projects Table -->
+      <div class="dash-table-wrap">
+        <table class="dash-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Image</th>
+              <th>Title</th>
+              <th>Description</th>
+              <th>Tags</th>
+              <th>Link</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="projectsTableBody">
+          </tbody>
+        </table>
+        <div class="empty-state" id="emptyState">
+          <i class="fa-solid fa-folder-open"></i>
+          <p>No projects yet. Click "Add Project" to get started.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add New Project</h3>
+        <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editIndex" value="-1"/>
+        <div class="form-group">
+          <label>Project Title *</label>
+          <input type="text" id="projTitle" placeholder="e.g. Villa Al Noor"/>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="projDesc" placeholder="Short description of the project..." rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Project Image</label>
+          <div class="img-upload-area" id="imgUploadArea" onclick="document.getElementById('projImgFile').click()">
+            <img id="imgPreview" src="" alt="" style="display:none"/>
+            <div class="img-upload-placeholder" id="imgPlaceholder">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Click to upload image</span>
+              <small>PNG, JPG, WEBP</small>
+            </div>
+            <button type="button" class="img-remove-btn" id="imgRemoveBtn" onclick="removeImage(event)" style="display:none">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <input type="file" id="projImgFile" accept="image/*" style="display:none" onchange="handleImageUpload(event)"/>
+          <input type="hidden" id="projImg"/>
+        </div>
+        <div class="form-group">
+          <label>Project Link *</label>
+          <input type="text" id="projLink" placeholder="https://..."/>
+        </div>
+        <div class="form-group">
+          <label>Tags <span>(comma separated)</span></label>
+          <input type="text" id="projTags" placeholder="e.g. Villa, Interior, 2024"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-save" onclick="saveProject()">Save Project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
